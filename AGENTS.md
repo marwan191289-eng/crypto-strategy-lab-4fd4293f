@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Application architecture
+- Preserve the imported TanStack Start research app and pure strategy engine under src/lib; deterministic calculations allow repeatable risk tests.
+- Keep the target TanStack dependency pins and generated route tree; source imports must not replace platform configuration.

@@ -1,0 +1,96 @@
+{
+  "source": "github",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start source archive",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Import all application routes and engine"
+    },
+    {
+      "capability": "schema",
+      "source": "No database SDK or schema in source",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "records",
+      "source": "Bundled OHLC research candles",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Import bundled data"
+    },
+    {
+      "capability": "auth identities",
+      "source": "No source sign-in implementation",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "authorization",
+      "source": "Public research application",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify public routes"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "No upload capability",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "external providers",
+      "source": "Binance public market-data endpoint",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify live fetch and unavailable state"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "No webhooks or public API handlers",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "callbacks",
+      "source": "None detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "schedules",
+      "source": "Client refresh interval",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify query refresh"
+    },
+    {
+      "capability": "secrets",
+      "source": "No required secrets",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": ""
+    },
+    {
+      "capability": "cutover",
+      "source": "No published URL provided",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "User publishes when ready"
+    },
+    {
+      "capability": "verification",
+      "source": "Strategy and routing tests",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Run tests and preview checks"
+    }
+  ]
+}
