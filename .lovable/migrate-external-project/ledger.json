@@ -5,8 +5,8 @@
       "capability": "code",
       "source": "TanStack Start source archive",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import all application routes and engine"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "schema",
@@ -19,8 +19,8 @@
       "capability": "records",
       "source": "Bundled OHLC research candles",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Import bundled data"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "auth identities",
@@ -33,8 +33,8 @@
       "capability": "authorization",
       "source": "Public research application",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify public routes"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "uploaded file bytes",
@@ -47,8 +47,8 @@
       "capability": "external providers",
       "source": "Binance public market-data endpoint",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify live fetch and unavailable state"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "public endpoints",
@@ -68,8 +68,8 @@
       "capability": "schedules",
       "source": "Client refresh interval",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Verify query refresh"
+      "status": "verified",
+      "next_action": ""
     },
     {
       "capability": "secrets",
@@ -89,8 +89,8 @@
       "capability": "verification",
       "source": "Strategy and routing tests",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Run tests and preview checks"
+      "status": "verified",
+      "next_action": ""
     }
   ]
 }

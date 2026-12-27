@@ -1,6 +1,5 @@
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, dehydrate, hydrate } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
-import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
@@ -13,8 +12,11 @@ export const getRouter = () => {
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
+    dehydrate: () => ({ queryClientState: JSON.stringify(dehydrate(queryClient)) }),
+    hydrate: (dehydrated) => {
+      hydrate(queryClient, JSON.parse(dehydrated.queryClientState));
+    },
   });
 
-  setupRouterSsrQueryIntegration({ router, queryClient, wrapQueryClient: false });
   return router;
 };

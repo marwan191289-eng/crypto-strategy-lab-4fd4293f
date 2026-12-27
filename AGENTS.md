@@ -49,3 +49,4 @@ Common findings:
 ## Application architecture
 - Preserve the imported TanStack Start research app and pure strategy engine under src/lib; deterministic calculations allow repeatable risk tests.
 - Keep the target TanStack dependency pins and generated route tree; source imports must not replace platform configuration.
+- Transfer completed Query snapshots through the router's dehydrate/hydrate callbacks as JSON; this avoids streaming hooks unavailable in the preview runtime.
