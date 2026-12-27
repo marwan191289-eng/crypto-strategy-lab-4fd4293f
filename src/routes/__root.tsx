@@ -17,6 +17,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { I18nProvider, LANGUAGES, useI18n } from "../lib/i18n";
 import { cn } from "../lib/utils";
+import { ResearchLimitations } from "../components/strategy/ResearchLimitations";
 
 function NotFoundComponent() {
   return (
@@ -128,6 +129,8 @@ function AppShell() {
       <main className="flex-1">
         <Outlet />
       </main>
+
+      <ResearchLimitations />
 
       <footer className="border-t">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-muted-foreground sm:px-6 md:flex-row md:items-center md:justify-between">

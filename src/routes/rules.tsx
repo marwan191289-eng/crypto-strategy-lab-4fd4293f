@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { fill, useI18n } from "@/lib/i18n";
 import { COINS, recordFor } from "@/lib/record";
 import { DEFAULT_RULES } from "@/lib/strategy";
+import audit from "@/lib/data/audit.json";
 
 export const Route = createFileRoute("/rules")({
   head: () => ({
@@ -71,6 +72,9 @@ function RulesPage() {
       </section>
 
       <section className="mt-5 rounded-2xl border bg-card p-5 text-sm leading-7 text-muted-foreground">
+        <h2 className="text-xl font-semibold text-foreground">{t.dataAuditTitle}</h2>
+        <p className="mt-3">{fill(t.dataAuditBody, { date: audit.checkedAtUtc.slice(0, 10), count: audit.results.reduce((sum, result) => sum + result.matched, 0) })}</p>
+        <a className="mt-3 inline-block text-primary underline" href="https://github.com/binance/binance-public-data" target="_blank" rel="noopener noreferrer">{t.dataAuditSource}</a>
         <p>{t.dataThrough}</p>
         <p className="mt-2">{fill(t.tradeCount, { n: total })}</p>
         <p className="mt-4 text-foreground">{t.disclaimerLong}</p>

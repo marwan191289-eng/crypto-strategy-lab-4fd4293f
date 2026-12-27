@@ -78,6 +78,14 @@ describe("risk-aware strategy research", () => {
     expect(executed?.net).toBeCloseTo(-0.01, 10);
   });
 
+  it("charges entry and exit fees on their actual fill notionals", () => {
+    const executed = run(signalCandles, { ...rules, feePct: 1 }).trades[0];
+    expect(executed?.entry).toBe(120);
+    expect(executed?.exit).toBe(121);
+    // One unit: gross profit 1, entry fee 1.20, exit fee 1.21.
+    expect(executed?.positionNet).toBeCloseTo((1 - 1.2 - 1.21) / 120, 12);
+  });
+
   it("does not disguise a gap loss as guaranteed stop risk", () => {
     const candles = signalCandles.map((candle, index): Candle => index === 4 ? [4, 120, 120, 119, 120] : candle);
     candles.push([5, 110, 112, 108, 111]);

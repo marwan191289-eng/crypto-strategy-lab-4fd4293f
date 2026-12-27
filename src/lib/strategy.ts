@@ -239,11 +239,12 @@ export function run(candles: Candle[], rules: StrategyRules = DEFAULT_RULES): Ru
     }
     const exitCandle = candles[k];
     if (!exitCandle) break;
-    const positionNet = (dir * (exit - entry)) / entry - 2 * fee;
+    // Fees apply to each fill's notional, not twice the entry notional.
+    const positionNet = (dir * (exit - entry)) / entry - fee * (1 + exit / entry);
     // Size against the planned executable stop, including both fees and exit
     // slippage. Gaps can still exceed the planned risk and are not guaranteed.
     const plannedStopExit = stop * (1 - dir * slip);
-    const stopDistance = Math.max(0, -dir * (plannedStopExit - entry) / entry + 2 * fee);
+    const stopDistance = Math.max(0, -dir * (plannedStopExit - entry) / entry + fee * (1 + plannedStopExit / entry));
     const riskFraction = Math.max(0, rules.riskPct) / 100;
     const maxPositionFraction = Math.min(1, Math.max(0, rules.maxPositionPct) / 100);
     const positionFraction = stopDistance > 0 ? Math.min(maxPositionFraction, riskFraction / stopDistance) : 0;

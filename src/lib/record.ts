@@ -24,7 +24,7 @@ export function recordFor(coin: Coin, rules: StrategyRules = DEFAULT_RULES): Coi
     const slip = rules.slippageBps / 10000;
     const entry = first[1] * (1 + slip);
     const exit = last[4] * (1 - slip);
-    benchmarkPct = 100 * ((exit - entry) / entry - (2 * rules.feePct) / 100);
+    benchmarkPct = 100 * ((exit - entry) / entry - (rules.feePct / 100) * (1 + exit / entry));
   }
   const periods = byPeriod(trades);
   const all = stats(trades);
